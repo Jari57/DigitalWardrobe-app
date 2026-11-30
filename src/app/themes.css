@@ -222,6 +222,42 @@ html[data-theme='dark'] .canvas-piece {
   background: transparent;
   border-color: transparent;
 }
+html[data-theme='dark'] .try-on-entry {
+  background: linear-gradient(125deg, #32273b, #2c2334);
+  color: #fbf4fc;
+  border-color: #5d476a;
+}
+html[data-theme='dark'] :is(.try-on-comparison figure, .try-on-icon, .try-on-thumbnails img) {
+  background: #392b43;
+  color: #eee2f7;
+  border-color: #5d476a;
+}
+html[data-theme='dark'] .try-on-upload {
+  background: radial-gradient(ellipse at 50% 30%, #473251, #2d2432 74%);
+  color: #eee2f7;
+  border-color: #a383b8;
+}
+html[data-theme='dark'] .try-on-camera {
+  background: #5b4064;
+}
+html[data-theme='dark'] .try-on-closet {
+  border-color: #524359;
+}
+html[data-theme='dark'] .try-on-view-switch {
+  background: #28212c;
+}
+html[data-theme='dark'] .try-on-action {
+  background: #e4c7f4;
+  color: #32213d;
+}
+html[data-theme='dark'] .try-on-action:hover {
+  background: #f0d9fc;
+}
+html[data-theme='dark'] .try-on-view-switch button[aria-pressed='true'] {
+  background: #493453;
+  color: #ffedff;
+  border-color: #aa86bd;
+}
 html[data-theme='dark'] .canvas-piece.selected {
   border-color: #b91765;
 }
