@@ -34,8 +34,10 @@ const tabs = [
 ] as const;
 export default function WardrobeApp({
   initialAccountOpen = false,
+  loginReturnPath,
 }: {
   initialAccountOpen?: boolean;
+  loginReturnPath?: '/admin' | '/admin/investors';
 }) {
   const [user, setUser] = useState<User | null>(null),
     [data, setData] = useState<Wardrobe>(blank),
@@ -67,6 +69,10 @@ export default function WardrobeApp({
       setEditing(null);
     }
   }, [pendingAction, user, account]);
+  useEffect(() => {
+    if (user && !account && loginReturnPath) window.location.replace(loginReturnPath);
+  }, [user, account, loginReturnPath]);
+
   const refresh = useCallback(async () => {
     const wardrobe = await api<Wardrobe>('/api/wardrobe');
     setData(wardrobe);

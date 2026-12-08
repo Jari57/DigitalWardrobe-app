@@ -13,7 +13,7 @@ const percent = (value: number | null) =>
   value === null ? 'Not established' : `${value.toFixed(1)}%`;
 export default async function InvestorPage() {
   const user = await sessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/login?returnTo=%2Fadmin%2Finvestors');
   if (!user.isAdmin) notFound();
   const report = await investorEvidence();
   const t = report.traction;

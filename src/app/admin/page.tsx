@@ -17,7 +17,7 @@ export default async function Admin({
   searchParams: Promise<{ days?: string }>;
 }) {
   const user = await sessionUser();
-  if (!user) redirect('/login');
+  if (!user) redirect('/login?returnTo=%2Fadmin');
   if (!user.isAdmin) notFound();
   const input = await searchParams;
   const days = [7, 30, 90].includes(Number(input.days)) ? Number(input.days) : 30;
